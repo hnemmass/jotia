@@ -1,6 +1,6 @@
 # jotia — build plan
 
-The integrator (lead session) executes this plan **in order**. Rules for every task: `CLAUDE.md` + `docs/design/` (04 wins over 01–03).
+Team roles and who owns each task: `docs/TEAM.md` (the chef d'équipe, hnemmass, manages; kbarkan, aachata, kraoui develop; Part 4 tasks F06, F07, F17, F18 and CI were redistributed). The integrator (lead session) executes this plan **in order**. Rules for every task: `CLAUDE.md` + `docs/design/` (04 wins over 01–03).
 - **Waves:** tasks in the same wave can run in parallel (max **2 subagents** at a time). A wave starts only when the previous wave is merged and `make check` is green.
 - **Priorities:** P0 mandatory · P1 the 14 points · P2 up to 19 · P3 margin. If something blocks, never ship half a module: finish or revert it, record it in `PROGRESS.md`, and continue with the next task of the same or higher priority.
 - Each task ID = branch name `feat/<id>-<short-name>`, e.g. `feat/f05-listings`.

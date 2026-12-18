@@ -1,6 +1,6 @@
 # Defense kit — index
 
-One file per part (template: `docs/templates/defense.md`). Each has: the module evidence map (subject line →
+One file per part (template: `docs/templates/defense.md`). Part 4's features were redistributed to the three developers, see [`../TEAM.md`](../TEAM.md): the Part 4 file stays as is, each new owner defends their feature, and the chef d'équipe (hnemmass) reads every file. Each has: the module evidence map (subject line →
 code → 1-minute demo), likely questions with short correct answers, and the demo script.
 
 | Part | Student | File | Features |

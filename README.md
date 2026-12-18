@@ -162,17 +162,17 @@ We want to be exact about this, because the evaluators read the history.
 **Incidents, in one line each** (full text in `PROGRESS.md`, "Problems and blocked items"): a merge was committed once with conflict markers and repaired in the next commit; a local Grafana admin password appeared once in the AI session log (nothing was committed; it must be rotated, see Known limitations); Docker Hub rate limits were worked around with a mirror on the build machine.
 
 ## Team Information
-Roles (Product Owner, Project Manager, Tech Lead, Developer) are **to be filled by the team**: the design leaves this choice to the four of us.
+Roles and the three-way split of the work are detailed in [`docs/TEAM.md`](docs/TEAM.md). The team lead holds the Product Owner, Project Manager and Tech Lead hats; the three others are developers.
 
-| Login | Role | Responsibilities (part) |
+| Login | Role | Responsibilities |
 |---|---|---|
-| aachata | to be filled by the team | Part 2: Socket.IO + presence, friends + blocking, chat + attachments, notifications, two-factor authentication |
-| kbarkan | to be filled by the team | Part 1: foundation, email/password accounts + sessions, 42 OAuth, profiles + files, listings + favorites, roles + admin + audit log, seller ratings |
-| kraoui | to be filled by the team | Part 3: design system + layout + legal pages, languages + RTL, search, reports + moderation, additional browsers |
-| hnemmass | to be filled by the team | Part 4: public API + API keys, monitoring (Prometheus, Grafana, alerts), backups + status page, demo dataset, CI |
+| hnemmass (Hamza Nemmassi) | **Chef d'équipe** (team lead: Project Manager, Product Owner, Tech Lead) | Plans the waves, assigns tasks, reviews and merges every pull request, owns `main`, `PROGRESS.md` and the checkpoints, answers for the whole project |
+| kbarkan | Développeur | Foundation, email/password accounts + sessions, 42 OAuth, profiles + files, listings + favorites, roles + admin + audit log, seller ratings, backups + status page |
+| aachata | Développeur | Socket.IO + presence, friends + blocking, chat + attachments, notifications, two-factor authentication, monitoring (Prometheus, Grafana, alerts), CI |
+| kraoui | Développeur | Design system + layout + legal pages, languages + RTL, search, reports + moderation, additional browsers, public API + API keys, demo dataset |
 
 ## Project Management
-- **Organisation.** The work is split in four parts, one per member (table above). Design first: the four design documents were closed before any code. The build order is `docs/PLAN.md` (waves and priorities: P0 mandatory, P1 the 14 points, P2 up to 19, P3 margin) and `docs/BUILD_GUIDE.md` (one section per feature).
+- **Organisation.** The work is split between three developers, managed by the chef d'équipe, hnemmass (table above and `docs/TEAM.md`, which also lists the wave-by-wave role of the lead). Design first: the four design documents were closed before any code. The build order is `docs/PLAN.md` (waves and priorities: P0 mandatory, P1 the 14 points, P2 up to 19, P3 margin) and `docs/BUILD_GUIDE.md` (one section per feature).
 - **Git workflow.** One short branch per feature (`feat/<id>-<name>`), a pull request, CI green, then **"Rebase and merge"** into `main`. Never squash (the evaluator reads the history and each member's commits must stay visible), never commit directly to `main`, no long-lived personal branches. Conventional commit messages (`feat(listings): ...`, `fix(chat): ...`, `test(...)`, `docs(...)`).
 - **Continuous integration.** `.github/workflows/ci.yml` runs `make check`, then the E2E suite in Chrome, Firefox and Edge, on every pull request and every push to `main`.
 - **Board.** `PROGRESS.md` is our task board: status of every task, decisions taken, problems, things only humans can do.
@@ -234,8 +234,8 @@ Owners follow `docs/design/04-final-decisions.md` section 6. Paths are relative 
 | F03 | Files, profile, avatar | shared file service (magic bytes, re-encode to WebP), profile edit, avatar with progress, public profile | kbarkan | `backend/src/lib/{files,upload}.ts`, `modules/users/`, `features/profile/` |
 | F04 | Live connection, presence, friends, blocks | session-bound Socket.IO, online status for friends with a 10 s grace, friend requests, silent blocking | aachata | `backend/src/lib/{socket,presence}.ts`, `modules/social/`, `features/friends/`, `frontend/src/lib/socket*.ts` |
 | F05 | Listings | create / edit / view / my listings, photos 0-5, states, sell to a buyer, favorites, notifications on changes | kbarkan | `modules/listings/`, `features/listings/` |
-| F06 | Public API | API keys (3 max), `/api/public/v1`, 60 requests/min/key, Swagger from Zod | hnemmass | `modules/api-keys/`, `modules/public-api/`, `features/api-keys/` |
-| F07 | Monitoring | metrics, Prometheus, exporters, 3 Grafana dashboards, 7 alert rules, secured Grafana | hnemmass | `backend/src/lib/metrics.ts`, `infra/prometheus/`, `infra/grafana/` |
+| F06 | Public API | API keys (3 max), `/api/public/v1`, 60 requests/min/key, Swagger from Zod | kraoui | `modules/api-keys/`, `modules/public-api/`, `features/api-keys/` |
+| F07 | Monitoring | metrics, Prometheus, exporters, 3 Grafana dashboards, 7 alert rules, secured Grafana | aachata | `backend/src/lib/metrics.ts`, `infra/prometheus/`, `infra/grafana/` |
 | F08 | Search | normalized text (accents, Arabic variants), filters, sorts, pagination, URL state, debounce + cancel | kraoui | `modules/listings/search.ts`, `features/search/`, `shared/src/search.ts` |
 | F09 | Chat | conversations per listing, messages, unread counts, read-only rules, attachments (image + PDF) | aachata | `modules/chat/`, `features/chat/` |
 | F10 | Notifications | bell with live counter, list, mark read / delete, grouping, toasts for own actions, coverage audit | aachata | `backend/src/lib/notify.ts`, `modules/notifications/`, `features/notifications/` |
@@ -245,8 +245,8 @@ Owners follow `docs/design/04-final-decisions.md` section 6. Paths are relative 
 | F14 | Reports and moderation | report a listing or user, moderation queue, moderator removal with reason, dismiss / resolve | kraoui | `modules/reports/`, `modules/moderation/`, `features/reports/`, `features/moderation/` |
 | F15 | Languages + RTL audit | every text in en/fr/ar, `Intl` for dates and prices, mirroring audit, three automatic checks | kraoui | `frontend/src/i18n/`, `frontend/src/lib/format.ts`, `scripts/check-{i18n,hardcoded-text,logical-css}.mjs` |
 | F16 | Seller ratings | 1-5 stars + comment by the recorded buyer, once per sale; average on the profile | kbarkan | `modules/ratings/`, `features/ratings/` |
-| F17 | Backups and status | backup container (keep 7), `make backup` / `make restore`, `/api/status` and `/status` | hnemmass | `infra/backup/`, `scripts/{backup,restore}.sh`, `modules/status/`, `features/status/` |
-| F18 | Demo dataset | `make demo` builds a month of believable activity through the services | hnemmass | `backend/prisma/demo.ts`, `backend/prisma/demo/`, `scripts/demo.sh`, `infra/demo/photos/` |
+| F17 | Backups and status | backup container (keep 7), `make backup` / `make restore`, `/api/status` and `/status` | kbarkan | `infra/backup/`, `scripts/{backup,restore}.sh`, `modules/status/`, `features/status/` |
+| F18 | Demo dataset | `make demo` builds a month of believable activity through the services | kraoui | `backend/prisma/demo.ts`, `backend/prisma/demo/`, `scripts/demo.sh`, `infra/demo/photos/` |
 | F19 | Additional browsers | the E2E suite in Chrome, Firefox and Edge, console guard, fixes | kraoui | `playwright.config.ts`, `e2e/`, `scripts/e2e.sh` |
 | F20 | Final documentation | README, defense kit, build guide complete | whole team | `README.md`, `docs/` |
 
@@ -261,9 +261,9 @@ The order to rebuild them is in [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md).
 | Standard user management and authentication | Major | 2 | kbarkan (+ aachata for friends) | the base of any marketplace | accounts, sessions, profile + avatar, public profiles, delete account, user content (`modules/auth/`, `modules/users/`, `modules/account/`, `modules/listings/`) | done |
 | User interaction (chat, profile, friends) | Major | 2 | aachata | buyers and sellers must talk | chat per listing, friends, blocking, public profiles (`modules/chat/`, `modules/social/`) | done |
 | Real-time features using WebSockets | Major | 2 | aachata | live messages, online status, notifications | Socket.IO server to browser, rooms per user and session, presence (`backend/src/lib/socket.ts`, `presence.ts`, `frontend/src/lib/socket-provider.tsx`) | done |
-| Public API (secured key, rate limit, docs, 5+ endpoints) | Major | 2 | hnemmass | lets sellers automate their listings | `modules/api-keys/`, `modules/public-api/` (9 endpoints, `X-API-Key`, 60/min/key, Swagger at `/api/public/docs`) | done |
+| Public API (secured key, rate limit, docs, 5+ endpoints) | Major | 2 | kraoui | lets sellers automate their listings | `modules/api-keys/`, `modules/public-api/` (9 endpoints, `X-API-Key`, 60/min/key, Swagger at `/api/public/docs`) | done |
 | Advanced permissions system | Major | 2 | kbarkan (roles, admin) + kraoui (reports, moderation) | a marketplace needs moderation | 4 roles + one rank rule, admin users, audit log, reports and moderator removal (`backend/src/lib/rank.ts`, `modules/admin/`, `modules/reports/`, `modules/moderation/`) | done |
-| Monitoring system with Prometheus and Grafana | Major | 2 | hnemmass | real startups watch their service | Prometheus + 3 exporters + Grafana, 3 dashboards, 7 alert rules (`infra/prometheus/`, `infra/grafana/`, `backend/src/lib/metrics.ts`) | done |
+| Monitoring system with Prometheus and Grafana | Major | 2 | aachata | real startups watch their service | Prometheus + 3 exporters + Grafana, 3 dashboards, 7 alert rules (`infra/prometheus/`, `infra/grafana/`, `backend/src/lib/metrics.ts`) | done |
 | Use an ORM | Minor | 1 | kbarkan | typed queries and migrations | Prisma 7 (`backend/prisma/schema.prisma`, `backend/src/lib/db.ts`) | done |
 | File upload and management | Minor | 1 | kbarkan (service, avatars, photos) + aachata (chat files) | photos sell; files must be safe | `backend/src/lib/files.ts` (magic bytes, sharp, 5 MB, private folder), listing photos, chat attachments (`modules/chat/attachments.ts`) | done |
 | Notification system | Minor | 1 | aachata | users must learn what happened without refreshing | one `notify()`, stored + live, grouped, plus toasts (`backend/src/lib/notify.ts`, `modules/notifications/`) | done |
@@ -274,7 +274,7 @@ The order to rebuild them is in [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md).
 | Right-to-left (RTL) language support | Minor | 1 | kraoui | Arabic is the main language of the country | `dir="rtl"`, logical CSS only (`scripts/check-logical-css.mjs`), mirrored icons | done |
 | Custom design system | Minor | 1 | kraoui | one consistent, accessible look, RTL-safe | about 20 own components (`frontend/src/components/ui/`), tokens in `frontend/src/styles.css` | done |
 | Support for additional browsers | Minor | 1 | kraoui | users do not all use Chrome | Playwright projects chromium / firefox / edge (`playwright.config.ts`); **Chrome + Firefox verified locally, Edge in CI** (see Browser support) | done |
-| Health check, status page, automated backups and disaster recovery | Minor | 1 | hnemmass | a service you cannot restore is not a service | `/api/health`, `/status`, backup container, `make restore` (`infra/backup/`, `modules/status/`) | done |
+| Health check, status page, automated backups and disaster recovery | Minor | 1 | kbarkan | a service you cannot restore is not a service | `/api/health`, `/status`, backup container, `make restore` (`infra/backup/`, `modules/status/`) | done |
 
 **Total claimed: 14 (Major) + 11 (Minor) = 25 points.** The evidence for each row (requirement, code, one-minute demo) is in [`docs/defense/`](docs/defense/README.md).
 
@@ -283,10 +283,10 @@ Each member completes their paragraph **after rebuilding their part** from `docs
 
 | Member | Part | Features of the part | Documents to read | Contribution (to be completed by the member) |
 |---|---|---|---|---|
-| aachata | Part 2 | F04 live connection + friends, F09 chat + attachments, F10 notifications, F12 two-factor | `docs/learn/part2/`, `docs/defense/part2-aachata.md` | to be completed |
-| kbarkan | Part 1 | foundation, F01 accounts, F03 files + profile, F05 listings, F11 roles + admin, F13 42 OAuth, F16 ratings | `docs/learn/part1/`, `docs/defense/part1-kbarkan.md` | to be completed |
-| kraoui | Part 3 | F02 design system + legal pages, F08 search, F14 reports + moderation, F15 languages + RTL, F19 browsers | `docs/learn/part3/`, `docs/defense/part3-kraoui.md` | to be completed |
-| hnemmass | Part 4 | F06 public API, F07 monitoring, F17 backups + status, F18 demo dataset, CI | `docs/learn/part4/`, `docs/defense/part4-hnemmass.md` | to be completed |
+| aachata | Part 2 + F07, CI | F04 live connection + friends, F09 chat + attachments, F10 notifications, F12 two-factor, F07 monitoring, CI | `docs/learn/part2/`, `docs/defense/part2-aachata.md` | to be completed |
+| kbarkan | Part 1 + F17 | foundation, F01 accounts, F03 files + profile, F05 listings, F11 roles + admin, F13 42 OAuth, F16 ratings, F17 backups + status | `docs/learn/part1/`, `docs/defense/part1-kbarkan.md` | to be completed |
+| kraoui | Part 3 + F06, F18 | F02 design system + legal pages, F08 search, F14 reports + moderation, F15 languages + RTL, F19 browsers, F06 public API, F18 demo dataset | `docs/learn/part3/`, `docs/defense/part3-kraoui.md` | to be completed |
+| hnemmass (chef d'équipe) | Management | No feature of their own: plan and waves (`docs/PLAN.md`, `docs/TEAM.md`), review and merge of every pull request, `PROGRESS.md`, checkpoints, final integration, speaks for the whole project | `docs/TEAM.md`, `docs/PLAN.md`, `PROGRESS.md`, all of `docs/defense/` | to be completed |
 
 The reference version itself (Phase 0 and every feature) was produced by an AI integrator and its subagents from our design, as described in [How AI was used](#how-ai-was-used).
 

@@ -9,7 +9,7 @@ Guiding rule: 80% validate with zero errors + excellent defense, 20% credible re
 - Each part comes with explanation docs for the student who owns it (why, alternatives, why the choice is best) + the defense kit. aachata gets the full learning style (`docs/learn/STYLE.md`); the others get why + alternatives.
 - The README "How AI was used" section must describe this workflow honestly.
 - Language: TypeScript, kept simple.
-- Team lead + repo owner: aachata. README roles (PO / PM / Tech Lead): to decide later.
+- Team lead (chef d'équipe): hnemmass (Hamza Nemmassi), see `docs/TEAM.md` (supersedes the earlier "aachata" choice). Developers: kbarkan, aachata, kraoui.
 
 ## Users & accounts
 - **Two separate account types, never linked:** email accounts (email + password, bcrypt) and 42 accounts (OAuth, identified by the 42 user ID, not by email).

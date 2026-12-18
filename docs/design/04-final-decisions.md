@@ -37,8 +37,8 @@ These decisions are the most recent. **When they disagree with 01/02/03, this fi
 | Part 1 | kbarkan | Foundation (Phase 0) explanation, email/password signup + login + sessions, 42 OAuth, profile + avatar, shared file service, listings + photos + states + favorites, roles + admin users + audit log, seller ratings (P3) |
 | Part 2 | aachata | Socket.IO + presence, friends + block, chat + attachments (uses the file service), notifications (both channels), 2FA |
 | Part 3 | kraoui | Design system + layout + home, legal pages, i18n (ar/fr/en) + RTL, search, reports + moderation pages, additional browsers (P3) |
-| Part 4 | hnemmass | Public API + API keys + Swagger, monitoring (Prometheus, Grafana, alerts), backups + `/status` (P3), demo dataset, `ci.yml` |
-- README team roles (PO / PM / Tech Lead): to decide later by the team.
+| Part 4 | hnemmass → redistributed (see `docs/TEAM.md`) | Public API + API keys + Swagger → kraoui · monitoring (Prometheus, Grafana, alerts) + `ci.yml` → aachata · backups + `/status` (P3) → kbarkan · demo dataset → kraoui |
+- **Team roles (2026-12-18):** hnemmass (Hamza Nemmassi) is the **chef d'équipe** (project manager, with the PO and Tech Lead hats) and writes no feature; kbarkan, aachata and kraoui are the three developers. Details and the wave-by-wave plan: `docs/TEAM.md`.
 
 ## 7. Definition of done (every feature)
 - Code following the design docs; strict Zod validation front + back; no raw DB objects returned.

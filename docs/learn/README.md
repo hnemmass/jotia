@@ -30,7 +30,8 @@ One document per feature, written for the student who rebuilds and defends it. E
 | [reports-and-moderation.md](part3/reports-and-moderation.md) | Reports, the moderation queue, moderator removal, audit |
 | [browser-support.md](part3/browser-support.md) | One Playwright suite in Chrome, Firefox and Edge, known differences |
 
-## Part 4 — hnemmass (short template)
+## Part 4 — redistributed, see [`../TEAM.md`](../TEAM.md) (short template)
+Owners: F06 public API → kraoui, F07 monitoring → aachata, F17 backups + status → kbarkan, F18 demo dataset → kraoui.
 | Document | What it explains |
 |---|---|
 | [public-api.md](part4/public-api.md) | API keys, `X-API-Key`, rate limit, Swagger generated from Zod |
